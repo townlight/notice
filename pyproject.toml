@@ -8,7 +8,7 @@ version = "0.3.0"
 description = "Townlight Notice runtime foundation for notice registry, deadlines, rule checks, templates, proof workpapers, delivery planning, accessibility review, and archive handoffs."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "AGPL-3.0-only"
+license = "Apache-2.0"
 license-files = ["LICENSE", "LICENSE-CODE"]
 authors = [
   { name = "Townlight contributors" }

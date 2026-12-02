@@ -3,6 +3,8 @@
 > Windows delivery: this package is included in [MSI 1.7.0.1](https://github.com/townlight/townlight/releases/tag/townlight-beta-1-windows-1.7.0.1); [installed acceptance](https://github.com/townlight/townlight/releases/download/townlight-beta-1-windows-1.7.0.1/ACCEPTANCE-Windows-1.7.0.1.md) applies only to the identified artifact. Earlier entries retain their original release context.
 
 
+> License: versions already released keep the license they shipped with (AGPL-3.0-only). New versions are Apache-2.0 for code and CC BY 4.0 for documents.
+
 ## [0.3.0] - Unreleased naming candidate
 
 - Rename the principal distribution/import to the Townlight Notice identities and pair with Townlight Core 1.3.0.dev2.

@@ -144,7 +144,7 @@ old-import compatibility shim is supplied.
 
 ## License
 
-Code: AGPL-3.0-only. See [LICENSE](LICENSE); historical grants are retained under docs/licensing/history.
+Code: Apache-2.0. See [LICENSE](LICENSE); historical grants are retained under docs/licensing/history.
 Documentation: CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
 
-Current owned code: AGPL-3.0-only, without additional permissions. Historical grants retained under docs/licensing/history.
+Current owned code: Apache-2.0, without additional permissions. Historical grants retained under docs/licensing/history.
