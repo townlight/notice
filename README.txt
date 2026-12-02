@@ -127,6 +127,6 @@ Expected principal import: townlight_notice; expected distribution version: 0.3.
 
 License
 
-Code: AGPL-3.0-only. See LICENSE; historical grants are retained under docs/licensing/history. Documentation: CC BY 4.0 (LICENSE-DOCS).
+Code: Apache-2.0. See LICENSE; historical grants are retained under docs/licensing/history. Documentation: CC BY 4.0 (LICENSE-DOCS).
 
-Current owned code: AGPL-3.0-only, without additional permissions. Historical grants retained under docs/licensing/history.
+Current owned code: Apache-2.0, without additional permissions. Historical grants retained under docs/licensing/history.
