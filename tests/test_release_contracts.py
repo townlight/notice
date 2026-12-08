@@ -16,7 +16,7 @@ client = TestClient(app)
 
 def test_townlight_core_dependency_uses_coordinated_candidate() -> None:
     pyproject = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8"))
-    assert "townlight-core==1.3.0.dev2" in pyproject["project"]["dependencies"]
+    assert "townlight-core==1.3.0.dev3" in pyproject["project"]["dependencies"]
 
 
 def test_openapi_documents_persistence_failure_contracts() -> None:
