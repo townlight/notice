@@ -11,7 +11,6 @@ from townlight_notice.deadline_tracker import build_deadline_plan
 from townlight_notice.notice_registry import register_notice_stub
 from townlight_notice.publication_proof import record_publication_proof
 
-
 metadata = sa.MetaData()
 
 notice_registry_records = sa.Table(

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from townlight_core.notifications import build_deadline_plan as build_townlight_core_deadline_plan
+
 from townlight_notice.notice_registry import DISCLAIMER
 
 

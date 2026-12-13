@@ -7,13 +7,12 @@ from townlight_notice.archive_packet import build_notice_archive_packet
 from townlight_notice.channel_plan import plan_notice_channels
 from townlight_notice.deadline_tracker import build_deadline_plan
 from townlight_notice.main import app
-from townlight_notice.notice_templates import build_notice_template
 from townlight_notice.notice_registry import register_notice_stub
+from townlight_notice.notice_templates import build_notice_template
 from townlight_notice.publication_check import build_publication_checklist
 from townlight_notice.records_export import build_notice_records_export
 from townlight_notice.statutory_rules import check_statutory_notice_requirements
 from townlight_notice.subscriber_delivery import Subscriber, build_subscriber_delivery_plan
-
 
 client = TestClient(app)
 

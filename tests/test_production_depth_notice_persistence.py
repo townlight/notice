@@ -5,9 +5,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from townlight_notice.main import app, _dispose_workpaper_repository
+from townlight_notice.main import _dispose_workpaper_repository, app
 from townlight_notice.persistence import NoticeWorkpaperRepository
-
 
 client = TestClient(app)
 

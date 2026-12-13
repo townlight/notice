@@ -1,6 +1,6 @@
+import tomllib
 from datetime import date, timedelta
 from pathlib import Path
-import tomllib
 
 from fastapi.testclient import TestClient
 
@@ -9,7 +9,6 @@ from townlight_notice.main import app
 from townlight_notice.publication_proof import record_publication_proof
 from townlight_notice.statutory_rules import RULE_PACKS, check_statutory_notice_requirements
 from townlight_notice.subscriber_delivery import Subscriber, build_subscriber_delivery_plan
-
 
 client = TestClient(app)
 

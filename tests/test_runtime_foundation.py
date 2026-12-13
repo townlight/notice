@@ -3,7 +3,6 @@ from fastapi.testclient import TestClient
 import townlight_notice
 from townlight_notice.main import app
 
-
 client = TestClient(app)
 
 

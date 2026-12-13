@@ -1,14 +1,14 @@
-from datetime import date, timedelta
 import hashlib
 import io
 import json
 import zipfile
+from datetime import date, timedelta
 
 import pytest
 from sqlalchemy import create_engine
 
-from townlight_notice.workflow import NoticeDraft, NoticeWorkflow, Conflict
 from townlight_notice.statutory_rules import RULE_PACKS, check_statutory_notice_requirements
+from townlight_notice.workflow import Conflict, NoticeDraft, NoticeWorkflow
 
 
 @pytest.fixture
