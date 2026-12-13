@@ -5,20 +5,20 @@ All mutations require the sequence the clerk actually reviewed.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
 import hashlib
 import io
 import json
+import zipfile
+from datetime import UTC, date, datetime
 from pathlib import PureWindowsPath
 from uuid import uuid4
-import zipfile
 
-from pydantic import BaseModel, ConfigDict, Field
 import sqlalchemy as sa
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import IntegrityError
 
-from townlight_notice.notice_registry import DISCLAIMER
 from townlight_notice.deadline_tracker import build_deadline_plan
+from townlight_notice.notice_registry import DISCLAIMER
 
 
 def deadline_workpaper(document):
@@ -75,7 +75,7 @@ def sha(content):
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def actor_name(actor):
@@ -113,7 +113,7 @@ class NoticeWorkflow:
     def _change(self, notice_id, expected_sequence, actor, action, change):
         actor = actor_name(actor)
         if not isinstance(expected_sequence, int) or isinstance(expected_sequence, bool):
-            raise ValueError("Supply the current sequence number.")
+            raise ValueError("Supply the current sequence number.")  # noqa: TRY004
         try:
             with self.engine.begin() as connection:
                 head = connection.execute(sa.select(heads).where(

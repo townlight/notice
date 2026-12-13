@@ -1,21 +1,21 @@
 """FastAPI runtime foundation for Townlight Notice."""
 
-from datetime import date
 import os
+from datetime import date
 
-from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.exc import SQLAlchemyError
+from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 
 from townlight_notice import __version__
 from townlight_notice.accessibility_review import build_accessibility_review
 from townlight_notice.archive_packet import build_notice_archive_packet
 from townlight_notice.channel_plan import plan_notice_channels
 from townlight_notice.deadline_tracker import build_deadline_plan
-from townlight_notice.notice_templates import build_notice_template
 from townlight_notice.notice_registry import register_notice_stub
+from townlight_notice.notice_templates import build_notice_template
 from townlight_notice.persistence import (
     NoticeWorkpaperRepository,
     StoredDeadlinePlan,
@@ -25,9 +25,11 @@ from townlight_notice.persistence import (
 from townlight_notice.public_ui import render_public_lookup_page
 from townlight_notice.publication_check import build_publication_checklist
 from townlight_notice.records_export import build_notice_records_export
-from townlight_notice.statutory_rules import check_statutory_notice_requirements, supported_notice_types
+from townlight_notice.statutory_rules import (
+    check_statutory_notice_requirements,
+    supported_notice_types,
+)
 from townlight_notice.subscriber_delivery import Subscriber, build_subscriber_delivery_plan
-
 
 app = FastAPI(
     title="Townlight Notice",

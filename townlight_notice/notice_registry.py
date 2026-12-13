@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-
 DISCLAIMER = (
     "Townlight Notice supports statutory notice administration, but staff remain "
     "responsible for deadlines, publication approvals, legal sufficiency, and "
