@@ -63,7 +63,7 @@ Notice 0.3.0 is included in [Townlight Windows 1.12.0.1](https://github.com/town
 
 ## For IT and Technical Staff
 
-Townlight Notice is a FastAPI Python package pinned to the `townlight-core 1.3.0.dev3` release wheel. The current runtime exposes:
+Townlight Notice is a FastAPI Python package pinned to the `townlight-core 1.3.0.dev4` release wheel. The current runtime exposes:
 
 Set `TOWNLIGHT_NOTICE_WORKPAPER_DB_URL` to enable SQLAlchemy-backed notice registry, deadline-plan, and publication-proof records. Leave it unset for deterministic stateless operation: registry and deadline POST requests return transient payloads, persisted GET routes return actionable 503 responses, and publication-proof storage is unavailable. When persistence is enabled, set `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` and send the matching `X-Townlight-Notice-Write-Token` header for durable write routes.
 
@@ -91,7 +91,7 @@ Set `TOWNLIGHT_NOTICE_WORKPAPER_DB_URL` to enable SQLAlchemy-backed notice regis
 
 ## Start and Smoke-Check Townlight Notice
 
-A fresh user can reach the core stateless API and public sample UI without a database, model server, account, or API key. Start the ASGI app target `townlight_notice.main:app`, then confirm `/health` reports Townlight Notice `0.3.0` and Townlight Core `1.3.0.dev3`.
+A fresh user can reach the core stateless API and public sample UI without a database, model server, account, or API key. Start the ASGI app target `townlight_notice.main:app`, then confirm `/health` reports Townlight Notice `0.3.0` and Townlight Core `1.3.0.dev4`.
 
 Minimal smoke-check workflow:
 
@@ -113,7 +113,7 @@ bash scripts/verify-release.sh
 ```
 flowchart LR
   Staff["Clerk / communications / purchasing staff"] --> Townlight Notice["Townlight Notice"]
-  Townlight Notice --> Townlight Core["Townlight Core 1.3.0.dev3"]
+  Townlight Notice --> Townlight Core["Townlight Core 1.3.0.dev4"]
   Townlight Notice -. future handoff .-> Townlight Meetings["Townlight Meetings v0.1.0"]
   Townlight Notice -. future handoff .-> CivicProcure["CivicProcure v0.1.1"]
   Townlight Notice --> Export["Notice and records export checklist"]
@@ -134,7 +134,7 @@ with your locally built wheel directory from the matching pinned source and veri
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 $candidateWheels = (Resolve-Path 'C:\path\to\candidate-wheels').Path
-python -m pip install (Join-Path $candidateWheels 'townlight_core-1.3.0.dev3-py3-none-any.whl')
+python -m pip install (Join-Path $candidateWheels 'townlight_core-1.3.0.dev4-py3-none-any.whl')
 python -m pip install (Join-Path $candidateWheels 'townlight_notice-0.3.0-py3-none-any.whl')
 python -c "import townlight_notice; from importlib.metadata import version; print(version('townlight-notice'))"
 ```
