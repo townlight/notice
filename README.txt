@@ -156,12 +156,12 @@ Source package installation
 
 Use locally built wheels from the exact component sources in the corresponding-source companion and verify their hashes. Do not relabel historical release assets. **Developer and package-maintainer check only.** Installing these Python packages from locally built wheels is a developer/package check; the signed Windows MSI and its installed acceptance remain separate.
 
-In a new Windows virtual environment, replace the example wheel-directory path with your locally built wheel directory from the matching pinned source and verify its SHA256 manifest: Use townlight_core-1.3.0.dev4-py3-none-any.whl for the Windows 1.13.0.3 source; unreleased main requires townlight_core-1.3.0.dev5-py3-none-any.whl.
+In a new Windows virtual environment, replace the example wheel-directory path with your locally built wheel directory from the matching pinned source and verify its SHA256 manifest. Use townlight_core-1.3.0.dev4-py3-none-any.whl for the Windows 1.13.0.3 source; unreleased main requires townlight_core-1.3.0.dev5-py3-none-any.whl.
 
     python -m venv .venv
     .\.venv\Scripts\Activate.ps1
     $wheelDir = (Resolve-Path '<built-wheel-directory>').Path
-    python -m pip install (Join-Path $wheelDir 'townlight_core-1.3.0.dev4-py3-none-any.whl')
+    python -m pip install (Join-Path $wheelDir 'townlight_core-1.3.0.dev5-py3-none-any.whl')
     python -m pip install (Join-Path $wheelDir 'townlight_notice-0.3.0-py3-none-any.whl')
     python -c "import townlight_notice; from importlib.metadata import version; print(version('townlight-notice'))"
 

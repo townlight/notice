@@ -135,6 +135,14 @@ Townlight Notice depends on Townlight Core. Townlight Core does not depend on To
 
 Townlight Notice implements the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md).
 
+### For Non-Technical Users
+
+Townlight Notice publishes a small public discovery surface for automated assistants: `/robots.txt`, `/llms.txt`, and a read-only OpenAPI description at `/api/v1/public/openapi.json`. Public agents can read the root status JSON and the public notice compliance page at `/townlight_notice`, and use the public notice helper POST routes (`/api/v1/townlight_notice/publication-check`, `/api/v1/townlight_notice/rule-check`, `/api/v1/townlight_notice/templates`, `/api/v1/townlight_notice/channels`, `/api/v1/townlight_notice/subscribers/plan`, `/api/v1/townlight_notice/accessibility-review`, `/api/v1/townlight_notice/archive-packet`, and `/api/v1/townlight_notice/export`). AI model training crawlers are off by default.
+
+Staff can turn public-agent access on or off and set a per-minute rate limit through the authenticated Agent Access API (`/api/v1/agent/policy`). These Agent Access controls are part of the unreleased standalone service API on `main`, not the Windows app. Turning public-agent access off also pauses the shared public routes (`/`, `/townlight_notice`, and the public notice helper POST routes) for human visitors until it is turned back on; `/health` and `/robots.txt` stay available, and the persisted notice workpaper routes keep working. Delegated agent access is off until a staff operator mints a scoped token and enables it. The persisted notice workpaper routes (`POST /api/v1/townlight_notice/registry`, `GET /api/v1/townlight_notice/registry/{record_id}`, `POST /api/v1/townlight_notice/deadlines`, `GET /api/v1/townlight_notice/deadlines/{plan_id}`, `POST /api/v1/townlight_notice/publication-proof`, `GET /api/v1/townlight_notice/publication-proof/{proof_id}`), Agent Access controls, and API documentation pages are blocked for delegated agent tokens. The three persisted notice workpaper POST routes require the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` when persistence is configured; none of the three GET routes check for a login. Agent Access controls require the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` (unconfigured 503, missing/invalid 403).
+
+### For IT and Technical Staff
+
 - **Signed Windows release `townlight-windows-v1.13.0.3`:** Level 1. `install-manifest.json` describes the signed MSI, checksums, silent install, headless bootstrap, and `/health` probe; the MSI ships Townlight Notice 0.3.0 with Townlight Core 1.3.0.dev4.
 - **Unreleased `main` (Townlight Core 1.3.0.dev5):** Level 3. Adds `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and shared per-client public rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `notice_health`), and a bounded persisted audit log. On unreleased `main`, Townlight Notice 0.3.0 depends on `townlight-core==1.3.0.dev5`.
 - **Public routes:** `GET /health` (exempt), `GET /`, `GET /townlight_notice`, and the public notice helper POST routes (`POST /api/v1/townlight_notice/publication-check`, `POST /api/v1/townlight_notice/rule-check`, `POST /api/v1/townlight_notice/templates`, `POST /api/v1/townlight_notice/channels`, `POST /api/v1/townlight_notice/subscribers/plan`, `POST /api/v1/townlight_notice/accessibility-review`, `POST /api/v1/townlight_notice/archive-packet`, `POST /api/v1/townlight_notice/export`).
@@ -142,6 +150,18 @@ Townlight Notice implements the [ForkCommons Agent-Ready Standard v1.0](https://
 - **Human-only gates:** delegated agent Bearer tokens are blocked on the persisted notice workpaper routes (`POST /api/v1/townlight_notice/registry`, `GET /api/v1/townlight_notice/registry/{record_id}`, `POST /api/v1/townlight_notice/deadlines`, `GET /api/v1/townlight_notice/deadlines/{plan_id}`, `POST /api/v1/townlight_notice/publication-proof`, `GET /api/v1/townlight_notice/publication-proof/{proof_id}`), Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). The three persisted notice workpaper POST routes require the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` when persistence is configured; none of the three GET routes check for a login (pre-existing). Turning public agent access off returns `403 public_agents_disabled` on the shared public routes and discovery for human visitors until it is turned back on; `/health`, `/robots.txt`, and the persisted notice workpaper routes keep working.
 
 See [docs/AGENT-API.md](docs/AGENT-API.md) and [docs/llms.txt](docs/llms.txt) for the full route and policy reference.
+
+```mermaid
+flowchart LR
+  Agent["Public agent or delegated MCP agent"] --> Disc["Discovery: /robots.txt, /llms.txt, /api/v1/public/openapi.json"]
+  Disc --> Public["Public routes: /, /health, /townlight_notice, public helper POST routes"]
+  Agent --> MCP["POST /api/v1/agent/mcp (scoped Bearer token, default off)"]
+  Operator["Human operator (write token)"] --> Controls["Agent Access API (policy, tokens, audit)"]
+  Controls --> Sidecar["Agent Access sidecar (policy, tokens, audit log)"]
+  Sidecar --> Gate["Public-agent OFF switch and shared rate limit"]
+  Gate --> Public
+  Sidecar --> MCP
+```
 
 ## Source package installation
 
@@ -155,7 +175,7 @@ with your locally built wheel directory from the matching pinned source and veri
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 $wheelDir = (Resolve-Path '<built-wheel-directory>').Path
-python -m pip install (Join-Path $wheelDir 'townlight_core-1.3.0.dev4-py3-none-any.whl')
+python -m pip install (Join-Path $wheelDir 'townlight_core-1.3.0.dev5-py3-none-any.whl')
 python -m pip install (Join-Path $wheelDir 'townlight_notice-0.3.0-py3-none-any.whl')
 python -c "import townlight_notice; from importlib.metadata import version; print(version('townlight-notice'))"
 ```

@@ -49,6 +49,9 @@ include = [
   "USER-MANUAL.md",
   "LICENSE-CODE",
   "LICENSE-DOCS",
+  "docs/llms.txt",
+  "docs/AGENT-API.md",
+  "install-manifest.json",
 ]
 
 [tool.ruff]
