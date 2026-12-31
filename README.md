@@ -73,7 +73,7 @@ Notice 0.3.0 is included in [Townlight Windows 1.13.0.3](https://github.com/town
 
 ## For IT and Technical Staff
 
-Townlight Notice is a FastAPI Python package pinned to `townlight-core==1.3.0.dev4`. The current runtime exposes:
+Townlight Notice is a FastAPI Python package pinned to `townlight-core==1.3.0.dev5` on unreleased `main`; the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4. The current runtime exposes:
 
 Set `TOWNLIGHT_NOTICE_WORKPAPER_DB_URL` to enable SQLAlchemy-backed notice registry, deadline-plan, and publication-proof records. Leave it unset for deterministic stateless operation: registry and deadline POST requests return transient payloads, persisted GET routes return actionable 503 responses, and publication-proof storage is unavailable. When persistence is enabled, set `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` and send the matching `X-Townlight-Notice-Write-Token` header for durable write routes.
 
@@ -101,7 +101,7 @@ Set `TOWNLIGHT_NOTICE_WORKPAPER_DB_URL` to enable SQLAlchemy-backed notice regis
 
 ## Start and Smoke-Check Townlight Notice
 
-A fresh user can reach the core stateless API and public sample UI without a database, model server, account, or API key. Start the ASGI app target `townlight_notice.main:app`, then confirm `/health` reports Townlight Notice `0.3.0` and Townlight Core `1.3.0.dev4`.
+A fresh user can reach the core stateless API and public sample UI without a database, model server, account, or API key. Start the ASGI app target `townlight_notice.main:app`, then confirm `/health` reports Townlight Notice `0.3.0` and Townlight Core `1.3.0.dev5` on unreleased `main` (the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4).
 
 Minimal smoke-check workflow:
 
@@ -123,7 +123,7 @@ bash scripts/verify-release.sh
 ```mermaid
 flowchart LR
   Staff["Clerk / communications / purchasing staff"] --> TN["Townlight Notice"]
-  TN --> TC["Townlight Core 1.3.0.dev4"]
+  TN --> TC["Townlight Core 1.3.0.dev5"]
   TN -. future handoff .-> TM["Townlight Meetings 1.0.9"]
   TN -. future handoff .-> TP["Townlight Procurement 0.3.1"]
   TN --> Export["Notice and records export checklist"]
@@ -131,6 +131,17 @@ flowchart LR
 
 Townlight Notice depends on Townlight Core. Townlight Core does not depend on Townlight Notice. Townlight Notice v0.3.0 uses the shared Townlight Core notice deadline helper plus deterministic sample notice data, staff-review rule packs, notice templates, accessibility and language-readiness packets, subscriber delivery plans, archive/handoff packets, and optional publication-proof workpapers only; live agenda/procurement handoffs, legal sufficiency decisions, legal advice, official notice publication, publication-system write-back, and production notice-system integrations are future work.
 
+## Agent-Ready Standard v1.0
+
+Townlight Notice implements the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md).
+
+- **Signed Windows release `townlight-windows-v1.13.0.3`:** Level 1. `install-manifest.json` describes the signed MSI, checksums, silent install, headless bootstrap, and `/health` probe; the MSI ships Townlight Notice 0.3.0 with Townlight Core 1.3.0.dev4.
+- **Unreleased `main` (Townlight Core 1.3.0.dev5):** Level 3. Adds `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and shared per-client public rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `notice_health`), and a bounded persisted audit log. On unreleased `main`, Townlight Notice 0.3.0 depends on `townlight-core==1.3.0.dev5`.
+- **Public routes:** `GET /health` (exempt), `GET /`, `GET /townlight_notice`, and the public notice helper POST routes (`POST /api/v1/townlight_notice/publication-check`, `POST /api/v1/townlight_notice/rule-check`, `POST /api/v1/townlight_notice/templates`, `POST /api/v1/townlight_notice/channels`, `POST /api/v1/townlight_notice/subscribers/plan`, `POST /api/v1/townlight_notice/accessibility-review`, `POST /api/v1/townlight_notice/archive-packet`, `POST /api/v1/townlight_notice/export`).
+- **Operator controls (API-only on unreleased `main`; dedicated UI/CLI pending):** `/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, and `/api/v1/agent/audit`, secured by the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` (unconfigured 503, missing/invalid 403). Delegated agent access is off until a scoped `tl_agent_...` Bearer token is minted and enabled.
+- **Human-only gates:** delegated agent Bearer tokens are blocked on the persisted notice workpaper routes (`POST /api/v1/townlight_notice/registry`, `GET /api/v1/townlight_notice/registry/{record_id}`, `POST /api/v1/townlight_notice/deadlines`, `GET /api/v1/townlight_notice/deadlines/{plan_id}`, `POST /api/v1/townlight_notice/publication-proof`, `GET /api/v1/townlight_notice/publication-proof/{proof_id}`), Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). The three persisted notice workpaper POST routes require the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` when persistence is configured; none of the three GET routes check for a login (pre-existing). Turning public agent access off returns `403 public_agents_disabled` on the shared public routes and discovery for human visitors until it is turned back on; `/health`, `/robots.txt`, and the persisted notice workpaper routes keep working.
+
+See [docs/AGENT-API.md](docs/AGENT-API.md) and [docs/llms.txt](docs/llms.txt) for the full route and policy reference.
 
 ## Source package installation
 
@@ -138,7 +149,7 @@ Use locally built wheels from the exact component sources in the corresponding-s
 the signed Windows MSI and its installed acceptance remain separate.
 
 In a new Windows virtual environment, replace the example wheel-directory path
-with your locally built wheel directory from the matching pinned source and verify its SHA256 manifest:
+with your locally built wheel directory from the matching pinned source and verify its SHA256 manifest. Use `townlight_core-1.3.0.dev4-py3-none-any.whl` for the Windows 1.13.0.3 source; unreleased `main` requires `townlight_core-1.3.0.dev5-py3-none-any.whl`.
 
 ```powershell
 python -m venv .venv

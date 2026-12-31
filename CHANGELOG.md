@@ -5,6 +5,15 @@
 
 > License: versions already released keep the license they shipped with (AGPL-3.0-only). New versions are Apache-2.0 for code and CC BY 4.0 for documents.
 
+## [Unreleased]
+
+### Added
+
+- Implemented the ForkCommons Agent-Ready Standard v1.0 on unreleased `main` (Level 3): runtime discovery (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and shared per-client public rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `notice_health`), and a bounded persisted audit log.
+- Added `install-manifest.json` (Level 1 for the signed Windows 1.13.0.3 MSI; unreleased `main` Level 3) and `docs/AGENT-API.md` / `docs/llms.txt`.
+- Added `fastapi>=0.135.0,<1.0.0` and moved the `main` dependency pin to `townlight-core==1.3.0.dev5` (the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4).
+- Added regression tests in `tests/test_agent_ready.py` and an `agent-manifest` CI job.
+
 ## [0.3.0] - Unreleased naming candidate
 
 - Rename the principal distribution/import to the Townlight Notice identities and pair with Townlight Core 1.3.0.dev2.
