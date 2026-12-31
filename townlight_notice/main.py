@@ -11,6 +11,7 @@ from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 
 from townlight_notice import __version__
 from townlight_notice.accessibility_review import build_accessibility_review
+from townlight_notice.agent_ready import mount_notice_agent_ready
 from townlight_notice.archive_packet import build_notice_archive_packet
 from townlight_notice.channel_plan import plan_notice_channels
 from townlight_notice.deadline_tracker import build_deadline_plan
@@ -603,3 +604,6 @@ def _stored_publication_proof_response(stored: StoredPublicationProof) -> dict[s
         "disclaimer": stored.disclaimer,
         "created_at": stored.created_at.isoformat(),
     }
+
+
+mount_notice_agent_ready(app)

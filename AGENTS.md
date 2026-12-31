@@ -10,7 +10,7 @@ Preserve actual product requirements, required CI/release checks, security/data
 safeguards and installed acceptance. Reuse unaffected evidence with its limits.
 
 Current distribution: `townlight-notice` 0.3.0; principal import:
-`townlight_notice`. Shared dependency: `townlight-core==1.3.0.dev4`. Use the exact
+`townlight_notice`. Shared dependency: `townlight-core==1.3.0.dev5`. Use the exact
 coordinated source pins and local candidate wheels in the README; never fabricate
 renamed historical release URLs. Source tests do not establish installed acceptance
 or publication. The original [agent contract](docs/history/pre-naming-2026-11/AGENTS.md)
@@ -22,6 +22,8 @@ old import shim is provided. The sole approved old active identifier is
 `%LOCALAPPDATA%\CivicSuite` for that profile path only. Other retained old active
 identifiers require Scott's approval in the single exception registry. Preserve
 historical identities, third-party attribution and standalone CivicCast.
+
+ForkCommons Agent-Ready Standard v1.0 wiring lives in `townlight_notice/agent_ready.py` (mounted from `townlight_notice/main.py`) with `install-manifest.json`, `docs/AGENT-API.md`, `docs/llms.txt`, and `tests/test_agent_ready.py`. Keep discovery, public OpenAPI, operator policy/tokens/audit, MCP, and the human-only gates aligned when routes change.
 
 ## Source of Truth
 
