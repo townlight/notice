@@ -1,5 +1,6 @@
 """FastAPI runtime foundation for Townlight Notice."""
 
+import hmac
 import os
 from datetime import date
 
@@ -41,8 +42,9 @@ app = FastAPI(
 _workpaper_repository: NoticeWorkpaperRepository | None = None
 _workpaper_db_url: str | None = None
 PERSISTENCE_GET_RESPONSES = {
+    403: {"description": "Durable Townlight Notice write token is missing or invalid."},
     404: {"description": "Persisted Townlight Notice workpaper record was not found."},
-    503: {"description": "Townlight Notice workpaper persistence is not configured."},
+    503: {"description": "Townlight Notice workpaper persistence or durable write guard is not configured."},
 }
 PERSISTENCE_WRITE_RESPONSES = {
     403: {"description": "Durable Townlight Notice write token is missing or invalid."},
@@ -250,7 +252,10 @@ def notice_registry(
 
 
 @app.get("/api/v1/townlight_notice/registry/{record_id}", responses=PERSISTENCE_GET_RESPONSES)
-def get_notice_registry(record_id: str) -> dict[str, object]:
+def get_notice_registry(
+    record_id: str,
+    x_townlight_notice_write_token: str | None = Header(default=None),
+) -> dict[str, object]:
     if _workpaper_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -259,6 +264,7 @@ def get_notice_registry(record_id: str) -> dict[str, object]:
                 "fix": "Set TOWNLIGHT_NOTICE_WORKPAPER_DB_URL to retrieve persisted notice registry records.",
             },
         )
+    _authorize_persistent_write(x_townlight_notice_write_token)
     stored = _with_persistence_errors(lambda: _get_workpaper_repository().get_notice_record(record_id))
     if stored is None:
         raise HTTPException(
@@ -297,7 +303,10 @@ def deadline_plan(
 
 
 @app.get("/api/v1/townlight_notice/deadlines/{plan_id}", responses=PERSISTENCE_GET_RESPONSES)
-def get_deadline_plan(plan_id: str) -> dict[str, object]:
+def get_deadline_plan(
+    plan_id: str,
+    x_townlight_notice_write_token: str | None = Header(default=None),
+) -> dict[str, object]:
     if _workpaper_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -306,6 +315,7 @@ def get_deadline_plan(plan_id: str) -> dict[str, object]:
                 "fix": "Set TOWNLIGHT_NOTICE_WORKPAPER_DB_URL to retrieve persisted deadline plans.",
             },
         )
+    _authorize_persistent_write(x_townlight_notice_write_token)
     stored = _with_persistence_errors(lambda: _get_workpaper_repository().get_deadline_plan(plan_id))
     if stored is None:
         raise HTTPException(
@@ -352,7 +362,10 @@ def publication_proof(
 @app.get(
     "/api/v1/townlight_notice/publication-proof/{proof_id}", responses=PERSISTENCE_GET_RESPONSES
 )
-def get_publication_proof(proof_id: str) -> dict[str, object]:
+def get_publication_proof(
+    proof_id: str,
+    x_townlight_notice_write_token: str | None = Header(default=None),
+) -> dict[str, object]:
     if _workpaper_database_url() is None:
         raise HTTPException(
             status_code=503,
@@ -361,6 +374,7 @@ def get_publication_proof(proof_id: str) -> dict[str, object]:
                 "fix": "Set TOWNLIGHT_NOTICE_WORKPAPER_DB_URL to retrieve persisted publication proof records.",
             },
         )
+    _authorize_persistent_write(x_townlight_notice_write_token)
     stored = _with_persistence_errors(
         lambda: _get_workpaper_repository().get_publication_proof(proof_id)
     )
@@ -509,7 +523,9 @@ def _authorize_persistent_write(provided_token: str | None) -> None:
                 "fix": "Set TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN before enabling persistence-backed writes.",
             },
         )
-    if provided_token != expected_token:
+    if provided_token is None or not hmac.compare_digest(
+        provided_token.encode("utf-8"), expected_token.encode("utf-8")
+    ):
         raise HTTPException(
             status_code=403,
             detail={
