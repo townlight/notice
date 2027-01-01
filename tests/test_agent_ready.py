@@ -255,7 +255,7 @@ def test_discovery_endpoints_and_public_openapi() -> None:
     assert "Policy changes and token administration" in static_llms
     assert "## Operator Control Surface Status" in static_llms
     assert "townlight_core_version" in static_api
-    assert "1.3.0.dev6" in static_api
+    assert "1.3.0.dev7" in static_api
     assert "TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN" in static_api
     assert "townlight-notice.json" in static_api
 

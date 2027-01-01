@@ -506,7 +506,8 @@ def records_export(request: RecordsExportRequest) -> dict[str, object]:
 
 
 def _workpaper_database_url() -> str | None:
-    return os.environ.get("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL")
+    raw = os.environ.get("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL")
+    return raw.strip() or None if raw is not None else None
 
 
 def _trusted_write_token() -> str | None:

@@ -71,7 +71,7 @@ Notice 0.3.0 is included in [Townlight Windows 1.13.0.3](https://github.com/town
 
 ## For IT and Technical Staff
 
-Townlight Notice is a FastAPI Python package pinned to `townlight-core==1.3.0.dev6` on unreleased `main`; the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4. The current runtime exposes:
+Townlight Notice is a FastAPI Python package pinned to `townlight-core==1.3.0.dev7` on unreleased `main`; the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4. The current runtime exposes:
 
 Set `TOWNLIGHT_NOTICE_WORKPAPER_DB_URL` to enable SQLAlchemy-backed notice registry, deadline-plan, and publication-proof records. Leave it unset for deterministic stateless operation: registry and deadline POST requests return transient payloads, persisted GET routes return actionable 503 responses, and publication-proof storage is unavailable. When persistence is enabled, set `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` and send the matching `X-Townlight-Notice-Write-Token` header for durable workpaper routes (POST writes and persisted GET reads).
 
@@ -99,7 +99,7 @@ Set `TOWNLIGHT_NOTICE_WORKPAPER_DB_URL` to enable SQLAlchemy-backed notice regis
 
 ## Start and Smoke-Check Townlight Notice
 
-A fresh user can reach the core stateless API and public sample UI without a database, model server, account, or API key. Start the ASGI app target `townlight_notice.main:app`, then confirm `/health` reports Townlight Notice `0.3.0` and Townlight Core `1.3.0.dev6` on unreleased `main` (the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4).
+A fresh user can reach the core stateless API and public sample UI without a database, model server, account, or API key. Start the ASGI app target `townlight_notice.main:app`, then confirm `/health` reports Townlight Notice `0.3.0` and Townlight Core `1.3.0.dev7` on unreleased `main` (the Windows 1.13.0.3 MSI ships Townlight Core 1.3.0.dev4).
 
 Minimal smoke-check workflow:
 
@@ -121,7 +121,7 @@ bash scripts/verify-release.sh
 ```mermaid
 flowchart LR
   Staff["Clerk / communications / purchasing staff"] --> TN["Townlight Notice"]
-  TN --> TC["Townlight Core 1.3.0.dev6"]
+  TN --> TC["Townlight Core 1.3.0.dev7"]
   TN -. future handoff .-> TM["Townlight Meetings 1.0.9"]
   TN -. future handoff .-> TP["Townlight Procurement 0.3.1"]
   TN --> Export["Notice and records export checklist"]
