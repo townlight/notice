@@ -96,7 +96,8 @@ _LLMS_STATUS_SECTION = (
     "`POST /api/v1/townlight_notice/deadlines`, "
     "`GET /api/v1/townlight_notice/deadlines/{plan_id}`, "
     "`POST /api/v1/townlight_notice/publication-proof`, "
-    "`GET /api/v1/townlight_notice/publication-proof/{proof_id}`) keep working.\n"
+    "`GET /api/v1/townlight_notice/publication-proof/{proof_id}`) keep working for callers "
+    "presenting the configured write token when persistence is configured.\n"
     "- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, "
     "`/api/v1/public/openapi.json`) and the public routes (`/`, `/townlight_notice`, and the "
     "public notice helper POST routes).\n"
@@ -209,7 +210,7 @@ def _make_llms_wrapper(original: Any) -> Any:
         text = text.replace(
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
-            "- Persisted notice workpaper routes (`POST /api/v1/townlight_notice/registry`, `GET /api/v1/townlight_notice/registry/{record_id}`, `POST /api/v1/townlight_notice/deadlines`, `GET /api/v1/townlight_notice/deadlines/{plan_id}`, `POST /api/v1/townlight_notice/publication-proof`, `GET /api/v1/townlight_notice/publication-proof/{proof_id}`): agent tokens are blocked on all six. The three POST routes require the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN` when persistence is configured; none of the three GET routes check for a login.\n"
+            "- Persisted notice workpaper routes (`POST /api/v1/townlight_notice/registry`, `GET /api/v1/townlight_notice/registry/{record_id}`, `POST /api/v1/townlight_notice/deadlines`, `GET /api/v1/townlight_notice/deadlines/{plan_id}`, `POST /api/v1/townlight_notice/publication-proof`, `GET /api/v1/townlight_notice/publication-proof/{proof_id}`): agent tokens are blocked on all six. When persistence is configured, all six routes require the `X-Townlight-Notice-Write-Token` header matching `TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN`; the three GET routes return 503 when persistence is not configured.\n"
             "- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
         )
         for route in _PUBLIC_POST_ROUTES:

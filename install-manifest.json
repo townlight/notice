@@ -43,7 +43,7 @@
     "audit_endpoint": "/api/v1/agent/audit"
   },
   "human_only_gates": [
-    "Persisted notice workpaper routes (POST /api/v1/townlight_notice/registry, GET /api/v1/townlight_notice/registry/{record_id}, POST /api/v1/townlight_notice/deadlines, GET /api/v1/townlight_notice/deadlines/{plan_id}, POST /api/v1/townlight_notice/publication-proof, GET /api/v1/townlight_notice/publication-proof/{proof_id}): agent tokens are blocked on all six; the three POST routes require the X-Townlight-Notice-Write-Token header matching TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN when persistence is configured; none of the three GET routes check for a login",
+    "Persisted notice workpaper routes (POST /api/v1/townlight_notice/registry, GET /api/v1/townlight_notice/registry/{record_id}, POST /api/v1/townlight_notice/deadlines, GET /api/v1/townlight_notice/deadlines/{plan_id}, POST /api/v1/townlight_notice/publication-proof, GET /api/v1/townlight_notice/publication-proof/{proof_id}): agent tokens are blocked on all six; when persistence is configured, all six routes require the X-Townlight-Notice-Write-Token header matching TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN; the three GET routes return 503 when persistence is not configured",
     "Agent Access policy, token, and audit administration (/api/v1/agent/policy, /api/v1/agent/tokens, /api/v1/agent/audit); requires the X-Townlight-Notice-Write-Token header matching TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN (unconfigured 503, missing/invalid 403)",
     "API docs (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect); agent tokens blocked"
   ]

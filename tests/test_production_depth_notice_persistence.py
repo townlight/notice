@@ -55,14 +55,20 @@ def test_notice_persistence_api_round_trip(monkeypatch, tmp_path: Path) -> None:
         headers={"X-Townlight-Notice-Write-Token": "test-token"},
     )
     record_id = created_record.json()["record_id"]
-    fetched_record = client.get(f"/api/v1/townlight_notice/registry/{record_id}")
+    fetched_record = client.get(
+        f"/api/v1/townlight_notice/registry/{record_id}",
+        headers={"X-Townlight-Notice-Write-Token": "test-token"},
+    )
     created_plan = client.post(
         "/api/v1/townlight_notice/deadlines",
         json={"notice_type": "hearing", "event_date": "2026-05-20", "lead_days": 10},
         headers={"X-Townlight-Notice-Write-Token": "test-token"},
     )
     plan_id = created_plan.json()["plan_id"]
-    fetched_plan = client.get(f"/api/v1/townlight_notice/deadlines/{plan_id}")
+    fetched_plan = client.get(
+        f"/api/v1/townlight_notice/deadlines/{plan_id}",
+        headers={"X-Townlight-Notice-Write-Token": "test-token"},
+    )
     _dispose_workpaper_repository()
     monkeypatch.delenv("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL")
     monkeypatch.delenv("TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN")
@@ -96,7 +102,10 @@ def test_publication_proof_api_round_trip(monkeypatch, tmp_path: Path) -> None:
         headers={"X-Townlight-Notice-Write-Token": "test-token"},
     )
     proof_id = created_proof.json()["proof_id"]
-    fetched_proof = client.get(f"/api/v1/townlight_notice/publication-proof/{proof_id}")
+    fetched_proof = client.get(
+        f"/api/v1/townlight_notice/publication-proof/{proof_id}",
+        headers={"X-Townlight-Notice-Write-Token": "test-token"},
+    )
     _dispose_workpaper_repository()
     monkeypatch.delenv("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL")
     monkeypatch.delenv("TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN")
@@ -121,10 +130,15 @@ def test_get_registry_without_persistence_returns_actionable_503(monkeypatch) ->
 def test_get_deadline_missing_id_returns_actionable_404(monkeypatch, tmp_path: Path) -> None:
     db_path = tmp_path / "townlight_notice-missing.db"
     monkeypatch.setenv("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
+    monkeypatch.setenv("TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN", "test-token")
     _dispose_workpaper_repository()
-    response = client.get("/api/v1/townlight_notice/deadlines/missing")
+    response = client.get(
+        "/api/v1/townlight_notice/deadlines/missing",
+        headers={"X-Townlight-Notice-Write-Token": "test-token"},
+    )
     _dispose_workpaper_repository()
     monkeypatch.delenv("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL")
+    monkeypatch.delenv("TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN")
     assert response.status_code == 404
     assert "POST /api/v1/townlight_notice/deadlines" in response.json()["detail"]["fix"]
     db_path.unlink()
@@ -135,10 +149,15 @@ def test_get_publication_proof_missing_id_returns_actionable_404(
 ) -> None:
     db_path = tmp_path / "townlight_notice-proof-missing.db"
     monkeypatch.setenv("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL", f"sqlite+pysqlite:///{db_path.as_posix()}")
+    monkeypatch.setenv("TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN", "test-token")
     _dispose_workpaper_repository()
-    response = client.get("/api/v1/townlight_notice/publication-proof/missing")
+    response = client.get(
+        "/api/v1/townlight_notice/publication-proof/missing",
+        headers={"X-Townlight-Notice-Write-Token": "test-token"},
+    )
     _dispose_workpaper_repository()
     monkeypatch.delenv("TOWNLIGHT_NOTICE_WORKPAPER_DB_URL")
+    monkeypatch.delenv("TOWNLIGHT_NOTICE_TRUSTED_WRITE_TOKEN")
     assert response.status_code == 404
     assert "POST /api/v1/townlight_notice/publication-proof" in response.json()["detail"]["fix"]
     db_path.unlink()
